@@ -23,10 +23,10 @@ def test_basic_alert(browser):
     time.sleep(1)
     browser.find_element(By.ID, "basic").click()
     time.sleep(1)
-    alert = WebDriverWait(browser, 2).until(EC.frame_to_be_available_and_switch_to_it())
+    alert = WebDriverWait(browser, 2).until(EC.alert_is_present())
     print(alert.text)
     alert.accept()
-    time.sleep(1)
+    browser.find_element(By.ID, "basic").click()
 
 
 def test_prompt_alert(browser):
@@ -45,7 +45,7 @@ def test_confirm_alert(browser):
     browser.find_element(By.ID, "confirm").click()
     confirm_alert = browser.switch_to.alert
     print(confirm_alert.text)
-    confirm_alert.dismiss()
+    confirm_alert.accept()
     time.sleep(2)
 
 

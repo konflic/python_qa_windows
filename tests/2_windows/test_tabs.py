@@ -4,7 +4,9 @@ import time
 from selenium import webdriver
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
+import selenium.webdriver.support.expected_conditions as EC
 
+EC.number_of_windows_to_be
 
 def there_is_window_other_than(windows):
     """
